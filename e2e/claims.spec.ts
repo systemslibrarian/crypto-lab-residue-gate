@@ -1,4 +1,4 @@
-import {test,expect,type Page} from '@playwright/test';import {boot} from './gate';
+import {test,expect,type Page} from '@playwright/test';import {boot,scan} from './gate';
 async function toy(page:Page){await boot(page);await page.locator('#key-size').selectOption('16');await page.getByRole('button',{name:'Generate session key',exact:true}).click();await expect(page.locator('[data-key-N]')).toHaveAttribute('data-key-N','437');}
 const gcd=(a:bigint,b:bigint):bigint=>b?gcd(b,a%b):a<0n?-a:a;
 test('canonical oracle returns a verified different root and factor',async({page})=>{await toy(page);await page.getByRole('tab',{name:/Break the oracle/}).click();await page.locator('#oracle-rule').selectOption('canonical');await page.getByRole('button',{name:'Send x² to the oracle'}).click();const row=page.locator('[data-factor]');await expect(row).toBeAttached();const N=BigInt((await row.getAttribute('data-N'))!),x=BigInt((await row.getAttribute('data-x'))!),m=BigInt((await row.getAttribute('data-m'))!),f=BigInt((await row.getAttribute('data-factor'))!);expect(m*m%N).toBe(x*x%N);await expect(page.locator('#attack-out .metric strong').nth(1)).toHaveText('-1');expect(gcd(m-x,N)).toBe(f);expect(f*(N/f)).toBe(N);await expect(page.locator('[data-verdict=cca-negative]')).toContainText('One-wayness equivalent to factoring does not provide chosen-ciphertext security.');await page.locator('#x').fill('3');await expect(row).toHaveCount(0);await expect(page.locator('#attack-out')).toContainText('Retired: inputs changed');});
@@ -456,4 +456,31 @@ test('zero has one root and a valid nonsquare is classified', async ({ page }) =
   await page.locator('#root').click();
   await expect(output.locator('.step')).toHaveCount(1);
   await expect(output.locator('.step')).toContainText('Shortcut result');
+});
+
+test('teaching scope and ciphertext sizes distinguish assumptions from observations', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await toy(page);
+  await page.getByRole('tab', { name: /Encrypt bits/ }).click();
+  await expect(page.locator('#panel')).toContainText('quadratic-residuosity assumption');
+  await expect(page.locator('#panel')).toContainText('classroom modulus provides no confidentiality');
+
+  await page.getByRole('tab', { name: /Four roots/ }).click();
+  await expect(page.locator('#panel')).toContainText('A square coprime to N has four distinct roots');
+
+  await page.getByRole('tab', { name: /Rewind the stream/ }).click();
+  await expect(page.getByRole('heading', { name: 'The masked message travels with one extra state element' })).toBeVisible();
+  await expect(page.locator('#panel')).toContainText('probabilistic public-key encryption');
+  await page.getByText('How this differs from Goldwasser–Micali in experiment 3').click();
+  await expect(page.getByText(/The counts exclude framing/)).toBeVisible();
+
+  for (const [bits, bgBits, gmBits] of [['10101', '14', '45'], ['', '9', '0']]) {
+    await page.locator('#bg-bits').fill(bits);
+    await expect(page.locator('#bg-out .metric')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Encrypt', exact: true }).click();
+    const metrics = page.locator('#bg-out .metric');
+    await expect(metrics.filter({ hasText: 'Bit-packed BG payload (bits)' }).locator('strong')).toHaveText(bgBits);
+    await expect(metrics.filter({ hasText: 'Bit-packed GM payload (bits)' }).locator('strong')).toHaveText(gmBits);
+  }
+  await scan(page, 'ordinary stream scope and payload accounting');
 });
