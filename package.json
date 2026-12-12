@@ -10,11 +10,15 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run",
+    "test": "vitest run && npm run test:python",
+    "test:python": "python3 -m unittest discover -s python/tests -v",
     "test:a11y": "playwright test e2e/a11y.spec.ts",
-    "test:claims": "playwright test e2e/claims.spec.ts",
+    "test:claims": "playwright test e2e/claims.spec.ts e2e/student-challenge.claims.spec.ts e2e/reading.spec.ts",
     "test:e2e": "playwright test",
-    "test:mutations": "node scripts/mutations.mjs"
+    "test:mutations": "node scripts/mutations.mjs && node mutations/check-student-challenge.mjs"
+  },
+  "dependencies": {
+    "crypto-lab-hidden-bit": "git+https://github.com/systemslibrarian/crypto-lab-hidden-bit.git#b70969fc88ded0ca8c983a9d1874f720072fbbd8"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

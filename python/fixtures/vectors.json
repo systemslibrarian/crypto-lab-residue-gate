@@ -1,0 +1,22 @@
+[
+  {
+    "p": 19,
+    "q": 23,
+    "bit": 0,
+    "representative": 5,
+    "public": { "n": "437", "x": "25", "modulus_bits": 9 },
+    "root_input": "4",
+    "root": "416",
+    "factor": 23
+  },
+  {
+    "p": 19,
+    "q": 23,
+    "bit": 1,
+    "representative": 5,
+    "public": { "n": "437", "x": "412", "modulus_bits": 9 },
+    "root_input": "4",
+    "root": "416",
+    "factor": 23
+  }
+]

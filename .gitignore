@@ -3,5 +3,7 @@ dist/
 test-results/
 playwright-report/
 coverage/
+__pycache__/
+*.pyc
 chat.md
 mutation-results.json

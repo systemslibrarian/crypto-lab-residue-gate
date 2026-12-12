@@ -4,7 +4,7 @@ Quadratic residues · Goldwasser–Micali · Rabin · Blum–Goldwasser · chose
 
 ## What It Is
 
-A browser-only laboratory for the gap between a public Jacobi symbol and private quadratic residuosity. Square actual numbers, encrypt bits, recover the four roots of a square coprime to the Rabin modulus, factor a modulus through a deliberately vulnerable root oracle, and run the Blum–Goldwasser stream. Anyone can advance that stream. The backward-unpredictability statement is distributional: it concerns a freshly sampled start at cryptographic sizes, not every manually selected seed; the lab exposes fixed points and the deliberately tiny orbit’s public cycle.
+A browser-only laboratory for the gap between a public Jacobi symbol and private quadratic residuosity. Square actual numbers, encrypt bits, recover the four roots of a square coprime to the Rabin modulus, factor a modulus through a deliberately vulnerable root oracle, and run the Blum–Goldwasser stream. Anyone can advance that stream. The backward-unpredictability statement is distributional: it concerns a freshly sampled start at cryptographic sizes, not every manually selected seed; the lab exposes fixed points and the deliberately tiny orbit’s public cycle. The final Challenge runs student-written Python against fresh toy moduli and measures whether one canonical root query changes classifying a Jacobi-positive value from chance to exact recovery.
 
 Built to the [Crypto Lab master template](https://github.com/systemslibrarian/crypto-lab/blob/main/audits/_MASTER-TEMPLATE.md); the original brief is included. Shared UI and accessibility machinery derives from MIT-licensed Crypto Lab siblings by Paul Clark.
 
@@ -16,6 +16,7 @@ Built to the [Crypto Lab master template](https://github.com/systemslibrarian/cr
 4. All four Rabin roots, canonical selection, redundant encoding, and randomized one-bit Rabin.
 5. A root-oracle attack receiving only N and one answer. A recovered factor is independently multiplied back and can decrypt earlier GM ciphertexts under the deliberately shared session modulus.
 6. The Blum–Blum–Shub `x² mod N` generator and Blum–Goldwasser encryption: a real state chain, live BBS/HAC indexing comparison, fresh rejection-sampled coins by default, emitted keystream blocks, transmitted final state, and the factor-assisted rewind. The rewind derives two exponents and applies them with two more modular exponentiations, as counted by HAC Note 8.59. State disclosure, seed reuse, ciphertext-bit tampering, rejected non-residue final states and accepted altered-residue final states are each demonstrated from the current run.
+7. Challenge: write `def adversary(oracle) -> int:` in Python, use at most one canonical root query, and measure the success rate and signed distinguishing advantage against fresh toy Blum moduli. A downloadable standard-library kit mirrors the browser game and shared fixtures.
 
 ## When to Use It
 
@@ -23,7 +24,7 @@ Teach why public Jacobi +1 is insufficient to classify squares, and why one-wayn
 
 ## Live Demo
 
-[Residue Gate](https://systemslibrarian.github.io/crypto-lab-residue-gate/). Publication is gated by unit, browser claims, accessibility, and concrete mutation tests.
+[Residue Gate](https://systemslibrarian.github.io/crypto-lab-residue-gate/). Run the exhibits or write and measure a Python attack in the final Challenge. Publication is gated by unit, native-Python, browser claims, accessibility, and concrete mutation tests.
 
 ## What Can Go Wrong
 
@@ -48,7 +49,14 @@ Teach why public Jacobi +1 is insufficient to classify squares, and why one-wayn
 
 Quadratic residuosity underlies the historical Goldwasser–Micali construction and related proof systems. Rabin illustrates an unusually direct relationship between inversion and factoring, while exposing the separate problem of secure decryption interfaces.
 
-Primary sources: Katz–Lindell, third edition §§9.1, 15.4 and 15.5; [HAC Chapter 2](https://cacr.uwaterloo.ca/hac/about/chap2.pdf) and [Chapter 3](https://cacr.uwaterloo.ca/hac/about/chap3.pdf). For experiment 6, read rather than summarised: [L. Blum, M. Blum and M. Shub, "A Simple Unpredictable Pseudo-Random Number Generator", *SIAM J. Comput.* **15**(2), May 1986, pp. 364–383](https://doi.org/10.1137/0215025) — §4 for the generator and its worked example at N = 133, §7 for Lemma 1, claims 1–3 and Theorem 3; [M. Blum and S. Goldwasser, "An Efficient Probabilistic Public-Key Encryption Scheme Which Hides All Partial Information", *CRYPTO '84*, LNCS **196**, pp. 289–299](https://doi.org/10.1007/3-540-39568-7_23) — "How to Encode m", Algorithms A and B and the Decoding Lemma, pp. 293–294; and [HAC Chapter 5](https://cacr.uwaterloo.ca/hac/about/chap5.pdf) Algorithm 5.40 with [Chapter 8](https://cacr.uwaterloo.ca/hac/about/chap8.pdf) Algorithms 8.55–8.56 and Example 8.57, which is pinned as a known-answer test down to every published intermediate. Source details and scope corrections appear in the page. The general-prime root implementation uses Tonelli–Shanks, a standard order-halving algorithm, instead of reproducing the brief's textbook pseudocode verbatim.
+## Primary Sources
+
+- Exhibits 2–3 and Challenge — Shafi Goldwasser and Silvio Micali, “Probabilistic encryption,” *Journal of Computer and System Sciences* 28(2), 1984, pp. 270–299. [doi:10.1016/0022-0000(84)90070-9](https://doi.org/10.1016/0022-0000(84)90070-9)
+- Exhibits 4–5 and Challenge — Michael O. Rabin, “Digitalized Signatures and Public-key Functions as Intractable as Factorization,” MIT Laboratory for Computer Science Technical Report MIT-LCS-TR-212, 1979. [Official MIT source (no DOI)](https://hdl.handle.net/1721.1/149499)
+- Exhibit 6 — L. Blum, M. Blum and M. Shub, “A Simple Unpredictable Pseudo-Random Number Generator,” *SIAM Journal on Computing* 15(2), 1986, pp. 364–383. [doi:10.1137/0215025](https://doi.org/10.1137/0215025)
+- Exhibit 6 — Manuel Blum and Shafi Goldwasser, “An Efficient Probabilistic Public-Key Encryption Scheme Which Hides All Partial Information,” *Lecture Notes in Computer Science* 196, 1985, pp. 289–299. [doi:10.1007/3-540-39568-7_23](https://doi.org/10.1007/3-540-39568-7_23)
+
+Additional implementation references retained from the existing lab are Katz–Lindell, third edition §§9.1, 15.4 and 15.5; [HAC Chapter 2](https://cacr.uwaterloo.ca/hac/about/chap2.pdf), [Chapter 3](https://cacr.uwaterloo.ca/hac/about/chap3.pdf), [Chapter 5](https://cacr.uwaterloo.ca/hac/about/chap5.pdf) and [Chapter 8](https://cacr.uwaterloo.ca/hac/about/chap8.pdf). The general-prime root implementation uses Tonelli–Shanks, a standard order-halving algorithm, instead of reproducing the brief's textbook pseudocode verbatim.
 
 ## How to Run Locally
 
@@ -75,7 +83,7 @@ npm run test:e2e
 npm run test:mutations
 ```
 
-The suite contains 39 unit tests, including fresh 2048-bit key generation, exhaustive toy roots and oracle outcomes, GM round trips, public-only module/source-boundary checks, deterministic testing of the rejection sampler, malformed-ciphertext guards, and the two published Blum–Goldwasser and BBS worked examples reproduced down to every intermediate. No coverage percentage is claimed. Twenty-five browser claims rederive roots, gcd factors, generator states, keystream blocks, the seed-reuse relation, public-cycle predecessor, disclosure boundary and BBS/HAC indexing from displayed data using arithmetic written in the test file, and reject stale asynchronous outcomes and late errors from retired workers. Forty concrete mutations must build, change bundle bytes, fail a named previously passing test, restore exactly, and pass again.
+The suite contains 51 TypeScript unit tests and 4 native-Python kit tests, including fresh 2048-bit key generation, exhaustive toy roots and oracle outcomes, GM round trips, public-only module/source-boundary checks, deterministic testing of the rejection sampler, malformed-ciphertext guards, shared browser/Python Challenge fixtures, and the two published Blum–Goldwasser and BBS worked examples reproduced down to every intermediate. No coverage percentage is claimed. Thirty-eight production-browser tests rederive roots, gcd factors, generator states, keystream blocks, the seed-reuse relation, public-cycle predecessor, disclosure boundary and BBS/HAC indexing from displayed data; they also exercise the Python runtime, result lifecycle, error recovery, sharing, Further reading, and wide/narrow accessibility states. Forty existing exhibit mutations plus 19 Tier A Challenge-condition mutations must build, change bundle bytes, fail a named previously passing test, restore exactly, and pass again.
 
 Production-build accessibility scans run at 1280 and 320 pixels through real success, reuse, disclosure, ciphertext tampering, non-residue refusal, accepted altered-residue, empty-message evidence and invalid-seed controls. The fleet's contrast and non-text oracles are preserved; no failed rule is disabled. Browser checks run in CI when no supported local browser-control surface is available.
 
