@@ -27,8 +27,12 @@ describe('Further reading data', () => {
   it('pins the reviewed DOI and official-source set in rendered order', () => {
     expect(READING_LIST.flatMap((record) => record.doi ? [record.doi] : [])).toEqual([
       '10.1016/0022-0000(84)90070-9',
+      '10.1145/103418.103474',
+      '10.1145/100216.100273',
       '10.1137/0215025',
       '10.1007/3-540-39568-7_23',
+      '10.1137/0217013',
+      '10.1007/3-540-69710-1_12',
     ]);
     expect(READING_LIST.flatMap((record) => record.officialSource ? [record.officialSource] : [])).toEqual([
       'https://hdl.handle.net/1721.1/149499',

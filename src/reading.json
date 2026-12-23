@@ -8,6 +8,14 @@
     "note": "Jacobi-positive classes: Read the construction and security sections for the public Jacobi-positive classes that the grid keeps visually indistinguishable until the factors are revealed. Goldwasser–Micali encryption: The probabilistic-encryption construction explains why both plaintext classes have public Jacobi symbol positive while decryption with a factor separates them. Challenge: Their encryption scheme rests on the question in this game: is a number with Jacobi symbol +1 a square or a pseudosquare? Without the factors, no fast way to answer it is known."
   },
   {
+    "label": "Goldwasser–Micali encryption, BBS and Blum–Goldwasser stream",
+    "citation": "Danny Dolev, Cynthia Dwork and Moni Naor, “Non-malleable cryptography,” Proceedings of the 23rd Annual ACM Symposium on Theory of Computing (STOC ’91), 1991, pp. 542–552.",
+    "doi": "10.1145/103418.103474",
+    "catalogId": "CL10145",
+    "checkedUtc": "2026-12-23",
+    "note": "Goldwasser–Micali encryption: Defines non-malleability, an extension of semantic security: given a ciphertext, it must be impossible to make a different ciphertext whose plaintext is related, and multiplying a GM ciphertext by the public pseudosquare does exactly that by flipping the hidden bit. BBS and Blum–Goldwasser stream: Flipping a Blum–Goldwasser ciphertext bit flips the same plaintext bit, another related ciphertext of this kind, and nothing in the scheme rejects it."
+  },
+  {
     "label": "Rabin root-oracle break, Challenge",
     "citation": "Michael O. Rabin, “Digitalized Signatures and Public-key Functions as Intractable as Factorization,” MIT Laboratory for Computer Science Technical Report MIT-LCS-TR-212, 1979.",
     "doi": null,
@@ -17,6 +25,14 @@
     "linkLabel": "Official source (no DOI)",
     "noDoiReason": "An MIT technical report with no verified DOI; the link is its official MIT handle.",
     "note": "Rabin root-oracle break: The opening reduction connects a nontrivial square-root answer to factoring, which is the exact mechanism measured in the oracle break. Challenge: Rabin shows that anyone who can take square roots modulo n can factor n. Your program uses that idea with a single root."
+  },
+  {
+    "label": "Rabin root-oracle break",
+    "citation": "Moni Naor and Moti Yung, “Public-key cryptosystems provably secure against chosen ciphertext attacks,” Proceedings of the 22nd Annual ACM Symposium on Theory of Computing (STOC ’90), 1990, pp. 427–437.",
+    "doi": "10.1145/100216.100273",
+    "catalogId": "CL10311",
+    "checkedUtc": "2026-12-23",
+    "note": "Rabin root-oracle break: Builds public-key encryption secure against chosen-ciphertext attacks from a scheme secure against passive eavesdropping plus a non-interactive zero-knowledge proof, with a concrete version based on quadratic residuosity; the oracle break shows why that step is needed, because Rabin inversion is as hard as factoring and yet one chosen-ciphertext query to the root oracle factors the modulus."
   },
   {
     "label": "BBS and Blum–Goldwasser stream",
@@ -33,5 +49,21 @@
     "catalogId": "CL22404",
     "checkedUtc": "2026-12-12",
     "note": "BBS and Blum–Goldwasser stream: The encoding, encryption and decoding algorithms explain the masked blocks, transmitted final state and factor-assisted rewind."
+  },
+  {
+    "label": "BBS and Blum–Goldwasser stream",
+    "citation": "Werner Alexi, Benny Chor, Oded Goldreich and Claus P. Schnorr, “RSA and Rabin Functions: Certain Parts are as Hard as the Whole,” SIAM Journal on Computing 17(2), 1988, pp. 194–209.",
+    "doi": "10.1137/0217013",
+    "catalogId": "CL31211",
+    "checkedUtc": "2026-12-23",
+    "note": "BBS and Blum–Goldwasser stream: Proves that guessing the least-significant bit of x from x² mod N with any non-negligible advantage is as hard as factoring N, and that the log n low bits (n the length of N) are secure together, the scale of the h = ⌊log₂⌊log₂ N⌋⌋ low bits the stream exhibit takes from each squared state."
+  },
+  {
+    "label": "BBS and Blum–Goldwasser stream",
+    "citation": "John Kelsey, Bruce Schneier, David Wagner and Chris Hall, “Cryptanalytic Attacks on Pseudorandom Number Generators,” Fast Software Encryption (FSE ’98), Lecture Notes in Computer Science, 1998, pp. 168–188.",
+    "doi": "10.1007/3-540-69710-1_12",
+    "catalogId": "CL13335",
+    "checkedUtc": "2026-12-23",
+    "note": "BBS and Blum–Goldwasser stream: A study of cryptanalytic attacks on pseudorandom number generators, the kind of failure the stream exhibit's controls show for the x² mod N generator: a disclosed internal state hands over its current block and every later block, and a reused seed repeats the keystream."
   }
 ]

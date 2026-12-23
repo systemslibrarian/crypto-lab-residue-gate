@@ -1,6 +1,6 @@
 {
   "checkedUtc": "2026-12-12",
-  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written.",
+  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written. Records with checkedUtc 2026-12-23 were checked against OpenAlex on 23 December 2026 (title, year, first author and abstract); their metadataSource is the OpenAlex record.",
   "records": [
     {
       "doi": "10.1016/0022-0000(84)90070-9",
@@ -16,6 +16,37 @@
       "citation": "Shafi Goldwasser and Silvio Micali, “Probabilistic encryption,” Journal of Computer and System Sciences 28(2), 1984, pp. 270–299.",
       "metadataSource": "Crossref, as recorded in this repository on 12 December 2026",
       "checkedUtc": "2026-12-12"
+    },
+    {
+      "doi": "10.1145/103418.103474",
+      "title": "Non-malleable cryptography",
+      "authors": [
+        "Danny Dolev",
+        "Cynthia Dwork",
+        "Moni Naor"
+      ],
+      "year": 1991,
+      "venue": "Proceedings of the 23rd Annual ACM Symposium on Theory of Computing (STOC ’91)",
+      "pages": "542-552",
+      "catalogId": "CL10145",
+      "citation": "Danny Dolev, Cynthia Dwork and Moni Naor, “Non-malleable cryptography,” Proceedings of the 23rd Annual ACM Symposium on Theory of Computing (STOC ’91), 1991, pp. 542–552.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/103418.103474",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1145/100216.100273",
+      "title": "Public-key cryptosystems provably secure against chosen ciphertext attacks",
+      "authors": [
+        "Moni Naor",
+        "Moti Yung"
+      ],
+      "year": 1990,
+      "venue": "Proceedings of the 22nd Annual ACM Symposium on Theory of Computing (STOC ’90)",
+      "pages": "427-437",
+      "catalogId": "CL10311",
+      "citation": "Moni Naor and Moti Yung, “Public-key cryptosystems provably secure against chosen ciphertext attacks,” Proceedings of the 22nd Annual ACM Symposium on Theory of Computing (STOC ’90), 1990, pp. 427–437.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/100216.100273",
+      "checkedUtc": "2026-12-23"
     },
     {
       "doi": "10.1137/0215025",
@@ -47,6 +78,40 @@
       "citation": "Manuel Blum and Shafi Goldwasser, “An Efficient Probabilistic Public-Key Encryption Scheme Which Hides All Partial Information,” Lecture Notes in Computer Science 196, 1985, pp. 289–299.",
       "metadataSource": "Crossref, as recorded in this repository on 12 December 2026",
       "checkedUtc": "2026-12-12"
+    },
+    {
+      "doi": "10.1137/0217013",
+      "title": "RSA and Rabin Functions: Certain Parts are as Hard as the Whole",
+      "authors": [
+        "Werner Alexi",
+        "Benny Chor",
+        "Oded Goldreich",
+        "Claus P. Schnorr"
+      ],
+      "year": 1988,
+      "venue": "SIAM Journal on Computing 17(2)",
+      "pages": "194-209",
+      "catalogId": "CL31211",
+      "citation": "Werner Alexi, Benny Chor, Oded Goldreich and Claus P. Schnorr, “RSA and Rabin Functions: Certain Parts are as Hard as the Whole,” SIAM Journal on Computing 17(2), 1988, pp. 194–209.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1137/0217013",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/3-540-69710-1_12",
+      "title": "Cryptanalytic Attacks on Pseudorandom Number Generators",
+      "authors": [
+        "John Kelsey",
+        "Bruce Schneier",
+        "David Wagner",
+        "Chris Hall"
+      ],
+      "year": 1998,
+      "venue": "Fast Software Encryption (FSE ’98), Lecture Notes in Computer Science",
+      "pages": "168-188",
+      "catalogId": "CL13335",
+      "citation": "John Kelsey, Bruce Schneier, David Wagner and Chris Hall, “Cryptanalytic Attacks on Pseudorandom Number Generators,” Fast Software Encryption (FSE ’98), Lecture Notes in Computer Science, 1998, pp. 168–188.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-69710-1_12",
+      "checkedUtc": "2026-12-23"
     }
   ]
 }
