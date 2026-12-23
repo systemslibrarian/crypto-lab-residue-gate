@@ -57,12 +57,18 @@ Teach why public Jacobi +1 is insufficient to classify squares, and why one-wayn
 
 Quadratic residuosity underlies the historical Goldwasser–Micali construction and related proof systems. Rabin illustrates an unusually direct relationship between inversion and factoring, while exposing the separate problem of secure decryption interfaces.
 
-## Primary Sources
+## Further Reading
 
-- Exhibits 2–3 and Challenge — Shafi Goldwasser and Silvio Micali, “Probabilistic encryption,” *Journal of Computer and System Sciences* 28(2), 1984, pp. 270–299. [doi:10.1016/0022-0000(84)90070-9](https://doi.org/10.1016/0022-0000(84)90070-9)
-- Exhibits 4–5 and Challenge — Michael O. Rabin, “Digitalized Signatures and Public-key Functions as Intractable as Factorization,” MIT Laboratory for Computer Science Technical Report MIT-LCS-TR-212, 1979. [Official MIT source (no DOI)](https://hdl.handle.net/1721.1/149499)
-- Exhibit 6 — L. Blum, M. Blum and M. Shub, “A Simple Unpredictable Pseudo-Random Number Generator,” *SIAM Journal on Computing* 15(2), 1986, pp. 364–383. [doi:10.1137/0215025](https://doi.org/10.1137/0215025)
-- Exhibit 6 — Manuel Blum and Shafi Goldwasser, “An Efficient Probabilistic Public-Key Encryption Scheme Which Hides All Partial Information,” *Lecture Notes in Computer Science* 196, 1985, pp. 289–299. [doi:10.1007/3-540-39568-7_23](https://doi.org/10.1007/3-540-39568-7_23)
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Jacobi-positive classes, Goldwasser–Micali encryption, Challenge.** Shafi Goldwasser and Silvio Micali, “Probabilistic encryption,” Journal of Computer and System Sciences 28(2), 1984, pp. 270–299. [doi:10.1016/0022-0000(84)90070-9](https://doi.org/10.1016/0022-0000(84)90070-9). Jacobi-positive classes: Read the construction and security sections for the public Jacobi-positive classes that the grid keeps visually indistinguishable until the factors are revealed. Goldwasser–Micali encryption: The probabilistic-encryption construction explains why both plaintext classes have public Jacobi symbol positive while decryption with a factor separates them. Challenge: Their encryption scheme rests on the question in this game: is a number with Jacobi symbol +1 a square or a pseudosquare? Without the factors, no fast way to answer it is known.
+- **Rabin root-oracle break, Challenge.** Michael O. Rabin, “Digitalized Signatures and Public-key Functions as Intractable as Factorization,” MIT Laboratory for Computer Science Technical Report MIT-LCS-TR-212, 1979. [Official source (no DOI)](https://hdl.handle.net/1721.1/149499). Rabin root-oracle break: The opening reduction connects a nontrivial square-root answer to factoring, which is the exact mechanism measured in the oracle break. Challenge: Rabin shows that anyone who can take square roots modulo n can factor n. Your program uses that idea with a single root.
+- **BBS and Blum–Goldwasser stream.** L. Blum, M. Blum and M. Shub, “A Simple Unpredictable Pseudo-Random Number Generator,” SIAM Journal on Computing 15(2), 1986, pp. 364–383. [doi:10.1137/0215025](https://doi.org/10.1137/0215025). BBS and Blum–Goldwasser stream: Sections on the generator and backward unpredictability define the repeated-squaring state chain and the distributional boundary used by the stream exhibit.
+- **BBS and Blum–Goldwasser stream.** Manuel Blum and Shafi Goldwasser, “An Efficient Probabilistic Public-Key Encryption Scheme Which Hides All Partial Information,” Lecture Notes in Computer Science 196, 1985, pp. 289–299. [doi:10.1007/3-540-39568-7_23](https://doi.org/10.1007/3-540-39568-7_23). BBS and Blum–Goldwasser stream: The encoding, encryption and decoding algorithms explain the masked blocks, transmitted final state and factor-assisted rewind.
+
+<!-- END GENERATED FURTHER READING -->
 
 Additional implementation references retained from the existing lab are Katz–Lindell, third edition §§9.1, 15.4 and 15.5; [HAC Chapter 2](https://cacr.uwaterloo.ca/hac/about/chap2.pdf), [Chapter 3](https://cacr.uwaterloo.ca/hac/about/chap3.pdf), [Chapter 5](https://cacr.uwaterloo.ca/hac/about/chap5.pdf) and [Chapter 8](https://cacr.uwaterloo.ca/hac/about/chap8.pdf). The general-prime root implementation uses Tonelli–Shanks, a standard order-halving algorithm, instead of reproducing the brief's textbook pseudocode verbatim.
 
@@ -77,7 +83,15 @@ npm run dev
 
 ## Related Demos
 
-[Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/), [Factor Forge](https://systemslibrarian.github.io/crypto-lab-factor-forge/), [Prime Witness](https://systemslibrarian.github.io/crypto-lab-prime-witness/).
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Factor Forge](https://systemslibrarian.github.io/crypto-lab-factor-forge/)
+- [Prime Witness](https://systemslibrarian.github.io/crypto-lab-prime-witness/)
+- [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/)
+- [Paillier Gate](https://systemslibrarian.github.io/crypto-lab-paillier-gate/)
+- [Educational RSA](https://systemslibrarian.github.io/crypto-lab-rsa-educational/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 Source review used the exact sibling commits pinned in the brief. Existing roots, factoring and residuosity components overlap in primitives; this lab joins the residue classification, encryption, root selection and oracle break into one experiment. It does not claim those primitives were absent from the fleet.
 

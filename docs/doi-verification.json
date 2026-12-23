@@ -1,0 +1,52 @@
+{
+  "checkedUtc": "2026-12-12",
+  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written.",
+  "records": [
+    {
+      "doi": "10.1016/0022-0000(84)90070-9",
+      "title": "Probabilistic encryption",
+      "authors": [
+        "Shafi Goldwasser",
+        "Silvio Micali"
+      ],
+      "year": 1984,
+      "venue": "Journal of Computer and System Sciences 28(2)",
+      "pages": "270-299",
+      "catalogId": "CL18657",
+      "citation": "Shafi Goldwasser and Silvio Micali, “Probabilistic encryption,” Journal of Computer and System Sciences 28(2), 1984, pp. 270–299.",
+      "metadataSource": "Crossref, as recorded in this repository on 12 December 2026",
+      "checkedUtc": "2026-12-12"
+    },
+    {
+      "doi": "10.1137/0215025",
+      "title": "A Simple Unpredictable Pseudo-Random Number Generator",
+      "authors": [
+        "L. Blum",
+        "M. Blum",
+        "M. Shub"
+      ],
+      "year": 1986,
+      "venue": "SIAM Journal on Computing 15(2)",
+      "pages": "364-383",
+      "catalogId": "CL23806",
+      "citation": "L. Blum, M. Blum and M. Shub, “A Simple Unpredictable Pseudo-Random Number Generator,” SIAM Journal on Computing 15(2), 1986, pp. 364–383.",
+      "metadataSource": "Crossref, as recorded in this repository on 12 December 2026",
+      "checkedUtc": "2026-12-12"
+    },
+    {
+      "doi": "10.1007/3-540-39568-7_23",
+      "title": "An Efficient Probabilistic Public-Key Encryption Scheme Which Hides All Partial Information",
+      "authors": [
+        "Manuel Blum",
+        "Shafi Goldwasser"
+      ],
+      "year": 1985,
+      "venue": "Lecture Notes in Computer Science 196",
+      "pages": "289-299",
+      "catalogId": "CL22404",
+      "citation": "Manuel Blum and Shafi Goldwasser, “An Efficient Probabilistic Public-Key Encryption Scheme Which Hides All Partial Information,” Lecture Notes in Computer Science 196, 1985, pp. 289–299.",
+      "metadataSource": "Crossref, as recorded in this repository on 12 December 2026",
+      "checkedUtc": "2026-12-12"
+    }
+  ]
+}

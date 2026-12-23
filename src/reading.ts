@@ -1,76 +1,65 @@
 import {
-  renderReadingSection,
   withReadingNotes,
   type ReadingData,
+  type ReadingPaper,
   type StudentExerciseCard,
 } from 'crypto-lab-hidden-bit/experiments';
+import readingList from './reading.json';
 
-/** Relevant library sections were read before these notes were written.
- * DOI metadata was checked against Crossref on 12 December 2026. The Rabin
- * report has no verified DOI and uses its official MIT handle. */
-export const READING_DATA = {
-  papers: {
-    gm: {
-      doi: '10.1016/0022-0000(84)90070-9',
-      cite: 'Shafi Goldwasser and Silvio Micali, “Probabilistic encryption,” Journal of Computer and System Sciences 28(2), 1984, pp. 270–299',
-      short: 'Goldwasser and Micali (1984)',
-      library: 'CL18657',
-      checkedUtc: '2026-12-12',
-    },
-    rabin: {
-      url: 'https://hdl.handle.net/1721.1/149499',
-      cite: 'Michael O. Rabin, “Digitalized Signatures and Public-key Functions as Intractable as Factorization,” MIT Laboratory for Computer Science Technical Report MIT-LCS-TR-212, 1979',
-      short: 'Rabin (1979)',
-      library: 'CL18615',
-      checkedUtc: '2026-12-12',
-    },
-    bbs: {
-      doi: '10.1137/0215025',
-      cite: 'L. Blum, M. Blum and M. Shub, “A Simple Unpredictable Pseudo-Random Number Generator,” SIAM Journal on Computing 15(2), 1986, pp. 364–383',
-      short: 'Blum, Blum and Shub (1986)',
-      library: 'CL23806',
-      checkedUtc: '2026-12-12',
-    },
-    bg: {
-      doi: '10.1007/3-540-39568-7_23',
-      cite: 'Manuel Blum and Shafi Goldwasser, “An Efficient Probabilistic Public-Key Encryption Scheme Which Hides All Partial Information,” Lecture Notes in Computer Science 196, 1985, pp. 289–299',
-      short: 'Blum and Goldwasser (1985)',
-      library: 'CL22404',
-      checkedUtc: '2026-12-12',
-    },
-  },
-  exhibits: {
-    grid: [
-      { paper: 'gm', why: 'Read the construction and security sections for the public Jacobi-positive classes that the grid keeps visually indistinguishable until the factors are revealed.' },
-    ],
-    gm: [
-      { paper: 'gm', why: 'The probabilistic-encryption construction explains why both plaintext classes have public Jacobi symbol positive while decryption with a factor separates them.' },
-    ],
-    attack: [
-      { paper: 'rabin', why: 'The opening reduction connects a nontrivial square-root answer to factoring, which is the exact mechanism measured in the oracle break.' },
-    ],
-    bbs: [
-      { paper: 'bbs', why: 'Sections on the generator and backward unpredictability define the repeated-squaring state chain and the distributional boundary used by the stream exhibit.' },
-      { paper: 'bg', why: 'The encoding, encryption and decoding algorithms explain the masked blocks, transmitted final state and factor-assisted rewind.' },
-    ],
-    challenge: [
-      { paper: 'gm', why: 'Their encryption scheme rests on the question in this game: is a number with Jacobi symbol +1 a square or a pseudosquare? Without the factors, no fast way to answer it is known.' },
-      { paper: 'rabin', why: 'Rabin shows that anyone who can take square roots modulo n can factor n. Your program uses that idea with a single root.' },
-    ],
-  },
-  labels: {
-    grid: 'Jacobi-positive classes',
-    gm: 'Goldwasser–Micali encryption',
-    attack: 'Rabin root-oracle break',
-    bbs: 'BBS and Blum–Goldwasser stream',
-    challenge: 'Challenge',
-  },
-} as const satisfies ReadingData;
-
-export function withReading(id: string, card: StudentExerciseCard): StudentExerciseCard {
-  return withReadingNotes(READING_DATA, id, card);
+/** One record of src/reading.json, the page's Further reading list. That list is written into
+ * index.html and README.md by scripts/reading-sync.mjs (npm run reading:write). Relevant library
+ * sections were read before its notes were written. DOI metadata was checked against Crossref on
+ * 12 December 2026. The Rabin report has no verified DOI and uses its official MIT handle. */
+export interface ReadingRecord {
+  readonly label: string;
+  readonly citation: string;
+  readonly doi: string | null;
+  readonly catalogId: string | null;
+  readonly checkedUtc: string;
+  readonly officialSource?: string;
+  readonly linkLabel?: string;
+  readonly noDoiReason?: string;
+  readonly note: string;
 }
 
-export function readingSectionMarkup(): string {
-  return renderReadingSection(READING_DATA);
+export const READING_LIST: readonly ReadingRecord[] = readingList;
+
+/** The Challenge card also points at two sources from inside its own panel: the Further reading
+ * entries with these keys, under the short names the card's links show. */
+const GOLDWASSER_MICALI = '10.1016/0022-0000(84)90070-9';
+const RABIN = 'https://hdl.handle.net/1721.1/149499';
+const SHORT_NAMES: Readonly<Record<string, string>> = {
+  [GOLDWASSER_MICALI]: 'Goldwasser and Micali (1984)',
+  [RABIN]: 'Rabin (1979)',
+};
+
+function paperFromList(key: string): ReadingPaper {
+  const record = READING_LIST.find((entry) => (entry.doi ?? entry.officialSource) === key);
+  if (!record) throw new Error(`The Challenge cites ${key}, which is not in src/reading.json.`);
+  return {
+    ...(record.doi ? { doi: record.doi } : { url: record.officialSource }),
+    cite: record.citation.replace(/\.$/, ''),
+    short: SHORT_NAMES[key]!,
+    library: record.catalogId ?? key,
+    checkedUtc: record.checkedUtc,
+  };
+}
+
+/** The Further reading entries each card cites, with the card's own sentence. The same sentences
+ * close those entries' notes in src/reading.json. */
+export const EXHIBIT_NOTES = {
+  challenge: [
+    { paper: GOLDWASSER_MICALI, why: 'Their encryption scheme rests on the question in this game: is a number with Jacobi symbol +1 a square or a pseudosquare? Without the factors, no fast way to answer it is known.' },
+    { paper: RABIN, why: 'Rabin shows that anyone who can take square roots modulo n can factor n. Your program uses that idea with a single root.' },
+  ],
+} as const;
+
+const CARD_READING: ReadingData = {
+  papers: Object.fromEntries(Object.keys(SHORT_NAMES).map((key) => [key, paperFromList(key)])),
+  exhibits: EXHIBIT_NOTES,
+  labels: {},
+};
+
+export function withReading(id: keyof typeof EXHIBIT_NOTES, card: StudentExerciseCard): StudentExerciseCard {
+  return withReadingNotes(CARD_READING, id, card);
 }

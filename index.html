@@ -129,6 +129,38 @@
   })();
 </script>
 
+<div class="page-column">
 <main id="app" tabindex="-1"></main>
-<footer class="scripture-footer"><p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p></footer>
+<!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Jacobi-positive classes, Goldwasser–Micali encryption, Challenge.</strong> Shafi Goldwasser and Silvio Micali, “Probabilistic encryption,” Journal of Computer and System Sciences 28(2), 1984, pp. 270–299. <a href="https://doi.org/10.1016/0022-0000(84)90070-9" target="_blank" rel="noopener noreferrer">doi:10.1016/0022-0000(84)90070-9</a>. Jacobi-positive classes: Read the construction and security sections for the public Jacobi-positive classes that the grid keeps visually indistinguishable until the factors are revealed. Goldwasser–Micali encryption: The probabilistic-encryption construction explains why both plaintext classes have public Jacobi symbol positive while decryption with a factor separates them. Challenge: Their encryption scheme rests on the question in this game: is a number with Jacobi symbol +1 a square or a pseudosquare? Without the factors, no fast way to answer it is known.</li>
+      <li><strong>Rabin root-oracle break, Challenge.</strong> Michael O. Rabin, “Digitalized Signatures and Public-key Functions as Intractable as Factorization,” MIT Laboratory for Computer Science Technical Report MIT-LCS-TR-212, 1979. <a href="https://hdl.handle.net/1721.1/149499" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Rabin root-oracle break: The opening reduction connects a nontrivial square-root answer to factoring, which is the exact mechanism measured in the oracle break. Challenge: Rabin shows that anyone who can take square roots modulo n can factor n. Your program uses that idea with a single root.</li>
+      <li><strong>BBS and Blum–Goldwasser stream.</strong> L. Blum, M. Blum and M. Shub, “A Simple Unpredictable Pseudo-Random Number Generator,” SIAM Journal on Computing 15(2), 1986, pp. 364–383. <a href="https://doi.org/10.1137/0215025" target="_blank" rel="noopener noreferrer">doi:10.1137/0215025</a>. BBS and Blum–Goldwasser stream: Sections on the generator and backward unpredictability define the repeated-squaring state chain and the distributional boundary used by the stream exhibit.</li>
+      <li><strong>BBS and Blum–Goldwasser stream.</strong> Manuel Blum and Shafi Goldwasser, “An Efficient Probabilistic Public-Key Encryption Scheme Which Hides All Partial Information,” Lecture Notes in Computer Science 196, 1985, pp. 289–299. <a href="https://doi.org/10.1007/3-540-39568-7_23" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-39568-7_23</a>. BBS and Blum–Goldwasser stream: The encoding, encryption and decoding algorithms explain the masked blocks, transmitted final state and factor-assisted rewind.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-factor-forge/">Factor Forge</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-prime-witness/">Prime Witness</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-hidden-bit/">Hidden Bit</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-paillier-gate/">Paillier Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-rsa-educational/">Educational RSA</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+<footer class="scripture-footer">
+  <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+</footer>
+</div>
 <script type="module" src="/src/main.ts"></script></body></html>

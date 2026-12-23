@@ -1,0 +1,7 @@
+[
+  { "id": "factor-forge", "title": "Factor Forge" },
+  { "id": "prime-witness", "title": "Prime Witness" },
+  { "id": "hidden-bit", "title": "Hidden Bit" },
+  { "id": "paillier-gate", "title": "Paillier Gate" },
+  { "id": "rsa-educational", "title": "Educational RSA" }
+]
