@@ -20,8 +20,8 @@ with `python run_game.py yourfile.py`. `--trials` sets the number of games
 In every game the lab draws two new primes p and q of 128 bits each, both
 3 modulo 4 (Blum primes). n = p · q has 256 bits. Then it tosses a fair coin:
 
-- bit 0: x = r² mod n for a new random r, so x is a **square** modulo n;
-- bit 1: x = r² · z mod n, where z is a square modulo neither prime, so x is a
+- bit 0: x = s² mod n for a new random s, so x is a **square** modulo n;
+- bit 1: x = s² · z mod n, where z is a square modulo neither prime, so x is a
   **pseudosquare**.
 
 Both kinds of x have Jacobi symbol +1, so the Jacobi symbol, which anyone can

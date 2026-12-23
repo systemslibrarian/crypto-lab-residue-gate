@@ -133,8 +133,8 @@ export function mountResidueChallenge(panel: HTMLElement): void {
     rules:
       `Every game draws a new n from two new ${PRIME_BITS}-bit primes, a new hidden bit and new random values. Your program may call public() once and root(c) once, and has 4 seconds. The first broken rule (a wrong input, a second call, an error or the time limit) stops the run with a message, even if your program catches the error. It is never counted as a win or a loss.`,
     worlds: [
-      { label: 'b = 0', title: 'Square', description: 'x = r² mod n for a fresh random r. x is a square modulo p and modulo q.' },
-      { label: 'b = 1', title: 'Pseudosquare', description: 'x = r² · z mod n, where z is a square modulo neither prime. x is not a square, but its Jacobi symbol is still +1.' },
+      { label: 'b = 0', title: 'Square', description: 'x = s² mod n for a fresh random s. x is a square modulo p and modulo q.' },
+      { label: 'b = 1', title: 'Pseudosquare', description: 'x = s² · z mod n, where z is a square modulo neither prime. x is not a square, but its Jacobi symbol is still +1.' },
     ],
     runtimeHint:
       'Your program runs in a separate Python worker and starts again from the top in every game. The factors and the hidden bit stay on the page. A game that takes longer than 4 seconds is stopped.',
@@ -146,7 +146,7 @@ export function mountResidueChallenge(panel: HTMLElement): void {
         'On paper: if a has Jacobi symbol −1, why can the oracle’s root of a² not be a or −a modulo n?',
         'Write the attack: one root query, one gcd, then Euler’s criterion for x modulo each prime. Run 50 games.',
         'Change one line so that a has Jacobi symbol +1 instead. Predict its success rate, then measure it.',
-        'Open experiment 5 (Break the oracle) with the redundancy rule and send the same kind of query. Explain why it fails there.',
+        'Open experiment 5 (Break the oracle) with the redundancy rule and send the same kind of query. Explain why it is usually refused there.',
       ],
       handIn: 'Hand in your program, the success rates from steps 1, 3 and 4, and two or three sentences each for steps 2 and 5.',
     },
