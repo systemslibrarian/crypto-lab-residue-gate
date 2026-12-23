@@ -9,19 +9,39 @@ export interface ResiduePlatform {
   randomBytes(length: number): Uint8Array;
 }
 
+/** Fixed values for tests only. Large values are decimal strings. */
 export interface ResidueFixture {
-  p: number;
-  q: number;
+  p: number | string;
+  q: number | string;
   bit: 0 | 1;
-  representative: number;
-  pseudosquare?: number;
+  representative: number | string;
+  pseudosquare?: number | string;
 }
 
 const webPlatform: ResiduePlatform = {
   randomBytes: (length) => crypto.getRandomValues(new Uint8Array(length)),
 };
 
-const BLUM_PRIMES = [7n, 11n, 19n, 23n, 31n, 43n, 47n, 59n] as const;
+/**
+ * Each fresh game uses two new 128-bit Blum primes, so n has 256 bits. Trial
+ * division, Pollard's rho and a table of moduli cannot factor n inside the
+ * 4-second limit, even at JavaScript speed, so the root query is the only way in.
+ */
+export const PRIME_BITS = 128;
+export const MODULUS_BITS = 2 * PRIME_BITS;
+
+/** The words a student sees. The Python kit uses the same text. */
+export const MESSAGES = {
+  publicArgument: 'public takes no argument.',
+  publicOnce: 'public may be called once.',
+  rootOnce: 'root may be called once.',
+  rootFormat: 'root expects one decimal string, such as str(c): digits only, with no sign, spaces or leading zeros.',
+  rootRange: 'root input c must be greater than 0 and less than n.',
+  rootUnit: 'root input c must share no factor with n: gcd(c, n) must be 1.',
+  rootSquare: 'root input c must be a square modulo n. Send a * a % n for a number a that you chose.',
+  answer: 'Return exactly integer 0 for a square or 1 for a pseudosquare.',
+  closed: 'This game is already closed.',
+} as const;
 
 function fresh(platform: ResiduePlatform, length: number): Uint8Array {
   const bytes = platform.randomBytes(length);
@@ -58,11 +78,21 @@ function validateFactors(p: bigint, q: bigint): void {
   if (!probablePrime(p, 16).prime || !probablePrime(q, 16).prime) throw new Error('Both factors must be prime.');
 }
 
+/** A fresh Blum prime of exactly PRIME_BITS bits: the top two bits and the two low bits are set. */
+function drawBlumPrime(platform: ResiduePlatform): bigint {
+  for (;;) {
+    let value = 0n;
+    for (const byte of fresh(platform, PRIME_BITS / 8)) value = (value << 8n) | BigInt(byte);
+    value |= (3n << BigInt(PRIME_BITS - 2)) | 3n;
+    if (probablePrime(value, 40).prime) return value;
+  }
+}
+
 function drawFactors(platform: ResiduePlatform): [bigint, bigint] {
-  const pIndex = Number(randomBelow(BigInt(BLUM_PRIMES.length), platform));
-  let qIndex: number;
-  do qIndex = Number(randomBelow(BigInt(BLUM_PRIMES.length), platform)); while (qIndex === pIndex);
-  return [BLUM_PRIMES[pIndex]!, BLUM_PRIMES[qIndex]!];
+  const p = drawBlumPrime(platform);
+  let q: bigint;
+  do q = drawBlumPrime(platform); while (q === p);
+  return [p, q];
 }
 
 function drawPseudosquare(p: bigint, q: bigint, platform: ResiduePlatform): bigint {
@@ -75,7 +105,7 @@ function drawPseudosquare(p: bigint, q: bigint, platform: ResiduePlatform): bigi
 
 function parseDecimal(raw: unknown): bigint {
   if (typeof raw !== 'string' || !/^(0|[1-9][0-9]*)$/.test(raw)) {
-    throw new TypeError('root expects one canonical non-negative decimal string.');
+    throw new TypeError(MESSAGES.rootFormat);
   }
   return BigInt(raw);
 }
@@ -134,11 +164,11 @@ export async function createResidueChallenge(
   };
   const checkOpen = (): void => {
     if (failure) throw failure;
-    if (closed) throw new Error('This game is already closed.');
+    if (closed) throw new Error(MESSAGES.closed);
   };
   const parseResult = (raw: unknown): 0 | 1 => {
     checkOpen();
-    if (raw !== 0 && raw !== 1) return fail(new TypeError('Return exactly integer 0 for a residue or 1 for a pseudosquare.'));
+    if (raw !== 0 && raw !== 1) return fail(new TypeError(MESSAGES.answer));
     return raw;
   };
 
@@ -150,8 +180,8 @@ export async function createResidueChallenge(
           // The shared Python bridge encodes a zero-argument call as an empty
           // argument list; the JavaScript bridge supplies undefined.
           const noArgument = raw === undefined || raw === null || (Array.isArray(raw) && raw.length === 0);
-          if (!noArgument) throw new TypeError('public takes no argument.');
-          if (publicCalls >= 1) throw new RangeError('public may be called once.');
+          if (!noArgument) throw new TypeError(MESSAGES.publicArgument);
+          if (publicCalls >= 1) throw new RangeError(MESSAGES.publicOnce);
           publicCalls += 1;
           const view: WireValue = { n: String(n), x: String(challenge), modulus_bits: n.toString(2).length };
           transcript.push({ method: 'public', input: 'none', output: `n=${n}; x=${challenge}; Jacobi(x,n)=+1` });
@@ -163,13 +193,15 @@ export async function createResidueChallenge(
       root: async (raw: unknown): Promise<WireValue> => {
         checkOpen();
         try {
-          if (rootCalls >= 1) throw new RangeError('root may be called once.');
+          if (rootCalls >= 1) throw new RangeError(MESSAGES.rootOnce);
           rootCalls += 1;
           const c = parseDecimal(raw);
-          if (c <= 0n || c >= n) throw new RangeError('root input must lie strictly between zero and n.');
-          if (gcd(c, n) !== 1n) throw new RangeError('root input must be a unit modulo n.');
+          if (c <= 0n || c >= n) throw new RangeError(MESSAGES.rootRange);
+          if (gcd(c, n) !== 1n) throw new RangeError(MESSAGES.rootUnit);
+          // The refusal ends the game at once, so it cannot be used to test whether x is a square.
+          if (legendre(c, p) !== 1 || legendre(c, q) !== 1) throw new RangeError(MESSAGES.rootSquare);
           const root = canonicalRoot(c, p, q);
-          transcript.push({ method: 'root', input: `c=${c}`, output: `canonical QR root=${root}` });
+          transcript.push({ method: 'root', input: `c=${c}`, output: `r=${root} (the square root of c that is itself a square)` });
           return String(root);
         } catch (error) {
           return fail(error);
@@ -183,10 +215,10 @@ export async function createResidueChallenge(
       return {
         won: guess === bit,
         title: guess === bit ? 'Correct class' : 'Incorrect class',
-        detail: `Your guess was ${guess}; the hidden class was ${bit === 0 ? 'quadratic residue' : 'pseudosquare'}.`,
+        detail: `Your answer was ${guess}; x was ${bit === 0 ? 'a square (0)' : 'a pseudosquare (1)'}.`,
         queries: transcript.map((entry) => ({ ...entry })),
         distinguishing: { bit, guess },
-        record: { construction: 'toy Blum modulus', modulusBits: n.toString(2).length },
+        record: { construction: 'Blum modulus with a square-root oracle', modulusBits: n.toString(2).length },
       };
     },
     dispose: () => {

@@ -1,43 +1,13 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { boot, NARROW, scan } from './gate';
 
-const SOLUTION = `def _gcd(a, b):
-    while b:
-        a, b = b, a % b
-    return abs(a)
-
-def _jacobi(a, n):
-    a %= n
-    sign = 1
-    while a:
-        while a % 2 == 0:
-            a //= 2
-            if n % 8 in (3, 5):
-                sign = -sign
-        a, n = n, a
-        if a % 4 == 3 and n % 4 == 3:
-            sign = -sign
-        a %= n
-    return sign if n == 1 else 0
-
-def adversary(oracle) -> int:
-    view = oracle.public()
-    n = int(view["n"])
-    x = int(view["x"])
-
-    a = 2
-    while _gcd(a, n) != 1 or _jacobi(a, n) != -1:
-        a += 1
-    root = int(oracle.root(str((a * a) % n)))
-    factor = _gcd(root - a, n)
-    if factor in (1, n):
-        factor = _gcd(root + a, n)
-    other = n // factor
-
-    is_residue = pow(x, (factor - 1) // 2, factor) == 1
-    is_residue = is_residue and pow(x, (other - 1) // 2, other) == 1
-    return 0 if is_residue else 1
-`;
+// The page's worked program and the kit's solution are one text (a kit test keeps them equal).
+const SOLUTION = readFileSync('python/solutions/root_attack.py', 'utf8');
+// The control: the same program with the key idea removed (a with Jacobi symbol +1). It never
+// finds a factor, so it always answers 1 and wins only when the hidden bit is 1.
+const CONTROL = SOLUTION.replace('jacobi(a, n) != -1', 'jacobi(a, n) != 1');
+const MESSAGES = JSON.parse(readFileSync('python/fixtures/messages.json', 'utf8')) as Record<string, string>;
 
 async function enter(page: Page): Promise<void> {
   await boot(page);
@@ -104,6 +74,73 @@ test.describe('Python Challenge', () => {
     const constantWins = await runBatch(page, 100);
     expect(constantWins).toBeGreaterThan(29);
     expect(constantWins).toBeLessThan(71);
+    // Binomial(100, 1/2) falls outside 30..70 with probability below 1 in 10,000.
+    expect(CONTROL).not.toBe(SOLUTION);
+    await page.locator('#student-code').fill(CONTROL);
+    const controlWins = await runBatch(page, 100);
+    expect(controlWins).toBeGreaterThan(29);
+    expect(controlWins).toBeLessThan(71);
+    // The control finds no factor and so answers 1 in every game: no guess 0 in either world.
+    expect(Number(await page.locator('#student-bit0-guess0').textContent())).toBe(0);
+    expect(Number(await page.locator('#student-bit1-guess0').textContent())).toBe(0);
+    await expect(page.locator('#student-trace')).toContainText(/n=\d{77,78}; x=\d+; Jacobi\(x,n\)=\+1/);
+  });
+
+  test('without the root query, searching for a factor of the 256-bit n stays at chance', async ({ page }) => {
+    await enter(page);
+    await page.locator('#student-code').fill([
+      'def adversary(oracle) -> int:',
+      '    view = oracle.public()',
+      '    n, x = int(view["n"]), int(view["x"])',
+      '    if view["modulus_bits"] != 256 or n.bit_length() != 256:',
+      '        return 2',
+      '    d = 3',
+      '    while d < 200_000:',
+      '        if n % d == 0:',
+      '            return 0 if pow(x, (d - 1) // 2, d) == 1 else 1',
+      '        d += 2',
+      '    return 0',
+      '',
+    ].join('\n'));
+    const wins = await runBatch(page, 100);
+    expect(wins).toBeGreaterThan(29);
+    expect(wins).toBeLessThan(71);
+    expect(Number(await page.locator('#student-bit1-guess1').textContent())).toBe(0);
+  });
+
+  test('asking for the root of x itself stops the run in the pseudosquare world', async ({ page }) => {
+    await enter(page);
+    await page.locator('#student-code').fill([
+      'def adversary(oracle) -> int:',
+      '    try:',
+      '        oracle.root(oracle.public()["x"])',
+      '        return 0',
+      '    except Exception:',
+      '        return 1',
+      '',
+    ].join('\n'));
+    await page.locator('#student-trials').fill('40');
+    await page.locator('#student-run').click();
+    // All 40 games in the square world has chance 2^-40.
+    await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 });
+    await expect(page.locator('#student-state')).toContainText(MESSAGES.rootSquare!);
+    expect(Number(await page.locator('#student-completed').textContent())).toBeLessThan(40);
+    await expect(page.locator('#student-losses')).toHaveText('0');
+  });
+
+  test('the program and its results survive a visit to another tab', async ({ page }) => {
+    await enter(page);
+    const source = 'def adversary(oracle) -> int:\n    return 1  # kept across tabs\n';
+    await page.locator('#student-code').fill(source);
+    await runBatch(page, 10);
+    await page.getByRole('tab', { name: /Break the oracle/ }).click();
+    await expect(page.locator('#challenge')).toHaveCount(0);
+    await expect(page.locator('#tab-challenge')).toHaveAttribute('aria-controls', 'panel');
+    await page.getByRole('tab', { name: /Challenge$/ }).click();
+    await expect(page.locator('#student-code')).toHaveValue(source);
+    await expect(page.locator('#student-completed')).toHaveText('10');
+    await expect(page.locator('#challenge')).toHaveCount(1);
+    await expect(page.locator('#tab-challenge')).toHaveAttribute('aria-controls', 'challenge');
   });
 
   test('edits retire results, no-op events preserve them, reruns are fresh, and duplicates are ignored', async ({ page }) => {
@@ -134,10 +171,17 @@ test.describe('Python Challenge', () => {
     await enter(page);
     for (const [source, message] of [
       ['def adversary(oracle) -> int:\n    return 2\n', 'must return the number 0 or 1'],
+      ["def adversary(oracle) -> int:\n    return '0'\n", 'must return the number 0 or 1'],
       [
         'def adversary(oracle) -> int:\n    oracle.public()\n    oracle.public()\n    return 0\n',
-        'public may be called once',
+        MESSAGES.publicOnce!,
       ],
+      ["def adversary(oracle) -> int:\n    oracle.public('n')\n    return 0\n", MESSAGES.publicArgument!],
+      ['def adversary(oracle) -> int:\n    oracle.root(4)\n    return 0\n', MESSAGES.rootFormat!],
+      ["def adversary(oracle) -> int:\n    oracle.root('4', '9')\n    return 0\n", MESSAGES.rootFormat!],
+      ["def adversary(oracle) -> int:\n    try:\n        oracle.root('4')\n        oracle.root('9')\n    except Exception:\n        pass\n    return 0\n", MESSAGES.rootOnce!],
+      ["def adversary(oracle) -> int:\n    oracle.root(str(oracle.public()['n']))\n    return 0\n", MESSAGES.rootRange!],
+      ['def adversary(oracle) -> int:\n    oracle.root(2 ** 60)\n    return 0\n', 'too large to send'],
       ["def adversary(oracle) -> int:\n    raise ValueError('student boom')\n", 'student boom'],
     ] as const) {
       await page.locator('#student-code').fill(source);

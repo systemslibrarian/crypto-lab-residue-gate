@@ -1,0 +1,11 @@
+{
+  "publicArgument": "public takes no argument.",
+  "publicOnce": "public may be called once.",
+  "rootOnce": "root may be called once.",
+  "rootFormat": "root expects one decimal string, such as str(c): digits only, with no sign, spaces or leading zeros.",
+  "rootRange": "root input c must be greater than 0 and less than n.",
+  "rootUnit": "root input c must share no factor with n: gcd(c, n) must be 1.",
+  "rootSquare": "root input c must be a square modulo n. Send a * a % n for a number a that you chose.",
+  "answer": "Return exactly integer 0 for a square or 1 for a pseudosquare.",
+  "closed": "This game is already closed."
+}

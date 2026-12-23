@@ -1,5 +1,1 @@
-"""Residue Gate native Challenge kit."""
-
-from .game import GameError, ResidueGame
-
-__all__ = ["GameError", "ResidueGame"]
+"""Shared parts of the take-home kit. You do not need to read these to do the exercise."""

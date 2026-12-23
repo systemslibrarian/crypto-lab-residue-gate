@@ -50,6 +50,13 @@ const owners = {
   'composite factor accepted': 'rejects invalid factors, representatives and pseudosquare classes before play',
   'invalid representative accepted': 'rejects invalid factors, representatives and pseudosquare classes before play',
   'one-symbol pseudosquare accepted': 'rejects invalid factors, representatives and pseudosquare classes before play',
+  'small fresh primes': 'draws two fresh 128-bit Blum primes for a 256-bit n in every game',
+  'short fresh primes': 'draws two fresh 128-bit Blum primes for a 256-bit n in every game',
+  'fixed fresh factor': 'draws two fresh 128-bit Blum primes for a 256-bit n in every game',
+  'non-crypto game randomness': 'draws every fresh game from crypto.getRandomValues',
+  'square check removed': 'refuses malformed, non-unit and non-square root inputs with sticky failures',
+  'one-prime square check': 'refuses malformed, non-unit and non-square root inputs with sticky failures',
+  'refusal words differ from the kit': 'uses the same refusal words as the Python kit',
 };
 
 /** [name, [[before, after], ...]]; every anchor must occur exactly once. */
@@ -97,6 +104,19 @@ const mutations = [
     "if (legendre(z, p) !== -1 || legendre(z, q) !== -1) throw new Error('Challenge pseudosquare has the wrong class.');",
     "if (legendre(z, p) !== -1 && legendre(z, q) !== -1) throw new Error('Challenge pseudosquare has the wrong class.');",
   ]]],
+  ['small fresh primes', [['export const PRIME_BITS = 128;', 'export const PRIME_BITS = 16;']]],
+  ['short fresh primes', [['value |= (3n << BigInt(PRIME_BITS - 2)) | 3n;', 'value |= 3n;']]],
+  ['fixed fresh factor', [['  const p = drawBlumPrime(platform);\n', '  const p = 336235855955175912627064326622611190883n;\n']]],
+  ['non-crypto game randomness', [[
+    'randomBytes: (length) => crypto.getRandomValues(new Uint8Array(length)),',
+    'randomBytes: (length) => Uint8Array.from({ length }, () => Math.floor(Math.random() * 256)),',
+  ]]],
+  ['square check removed', [['if (legendre(c, p) !== 1 || legendre(c, q) !== 1) throw new RangeError(MESSAGES.rootSquare);', '']]],
+  ['one-prime square check', [[
+    'if (legendre(c, p) !== 1 || legendre(c, q) !== 1) throw new RangeError(MESSAGES.rootSquare);',
+    'if (legendre(c, p) !== 1 && legendre(c, q) !== 1) throw new RangeError(MESSAGES.rootSquare);',
+  ]]],
+  ['refusal words differ from the kit', [["rootSquare: 'root input c must be a square modulo n.", "rootSquare: 'root input c must be a square mod n."]]],
 ];
 
 const evidence = {

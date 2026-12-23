@@ -54,8 +54,8 @@ export const READING_DATA = {
       { paper: 'bg', why: 'The encoding, encryption and decoding algorithms explain the masked blocks, transmitted final state and factor-assisted rewind.' },
     ],
     challenge: [
-      { paper: 'gm', why: 'Use the two hidden Jacobi-positive classes to interpret the fair prior and the class returned by the student distinguisher.' },
-      { paper: 'rabin', why: 'Use the square-root-to-factoring reduction to explain why one canonical root query changes success from chance to exact recovery in this toy game.' },
+      { paper: 'gm', why: 'Their encryption scheme rests on the question in this game: is a number with Jacobi symbol +1 a square or a pseudosquare? Without the factors, no fast way to answer it is known.' },
+      { paper: 'rabin', why: 'Rabin shows that anyone who can take square roots modulo n can factor n. Your program uses that idea with a single root.' },
     ],
   },
   labels: {

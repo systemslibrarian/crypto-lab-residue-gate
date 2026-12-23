@@ -4,19 +4,59 @@
     "q": 23,
     "bit": 0,
     "representative": 5,
-    "public": { "n": "437", "x": "25", "modulus_bits": 9 },
+    "public": {
+      "n": "437",
+      "x": "25",
+      "modulus_bits": 9
+    },
     "root_input": "4",
     "root": "416",
-    "factor": 23
+    "factor": 23,
+    "computed_with": "the lab brief's Lemma 15.35 example at N = 437 (x = 2 gives the root 416); rechecked by listing every root of 4 modulo 437 in a separate script"
   },
   {
     "p": 19,
     "q": 23,
     "bit": 1,
     "representative": 5,
-    "public": { "n": "437", "x": "412", "modulus_bits": 9 },
+    "public": {
+      "n": "437",
+      "x": "412",
+      "modulus_bits": 9
+    },
     "root_input": "4",
     "root": "416",
-    "factor": 23
+    "factor": 23,
+    "computed_with": "the lab brief's Lemma 15.35 example at N = 437 (x = 2 gives the root 416); rechecked by listing every root of 4 modulo 437 in a separate script"
+  },
+  {
+    "p": "336235855955175912627064326622611190883",
+    "q": "263075313029114759493204911932702017271",
+    "bit": 0,
+    "representative": "22872789583028662491677720447435762107300471310369842107825090598388190154055",
+    "public": {
+      "n": "88455353057020243263552437221108923770771569816372763735644714471073743740293",
+      "x": "11902876059873587870770695482117524517751901353259912471085512335289506983012",
+      "modulus_bits": 256
+    },
+    "root_input": "4",
+    "root": "84431825345150622836311053753033997992063408890418198155234637173333913768055",
+    "factor": "263075313029114759493204911932702017271",
+    "computed_with": "openssl prime for both primes; Euler's criterion and CRT in a separate short script, not the lab's or the kit's code"
+  },
+  {
+    "p": "336235855955175912627064326622611190883",
+    "q": "263075313029114759493204911932702017271",
+    "bit": 1,
+    "representative": "22872789583028662491677720447435762107300471310369842107825090598388190154055",
+    "public": {
+      "n": "88455353057020243263552437221108923770771569816372763735644714471073743740293",
+      "x": "76552476997146655392781741738991399253019668463112851264559202135784236757281",
+      "modulus_bits": 256
+    },
+    "root_input": "4",
+    "root": "84431825345150622836311053753033997992063408890418198155234637173333913768055",
+    "factor": "263075313029114759493204911932702017271",
+    "computed_with": "openssl prime for both primes; Euler's criterion and CRT in a separate short script, not the lab's or the kit's code"
   }
 ]

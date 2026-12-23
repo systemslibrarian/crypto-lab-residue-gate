@@ -1,10 +1,8 @@
-def _gcd(a, b):
-    while b:
-        a, b = b, a % b
-    return abs(a)
+from math import gcd
 
 
-def _jacobi(a, n):
+def jacobi(a, n):
+    """The Jacobi symbol (a/n) for odd n > 0. It needs only n, not p and q."""
     a %= n
     sign = 1
     while a:
@@ -23,14 +21,21 @@ def adversary(oracle) -> int:
     view = oracle.public()
     n = int(view["n"])
     x = int(view["x"])
+
+    # 1. Find a number a with Jacobi symbol -1. Then neither a nor -a is a square.
     a = 2
-    while _gcd(a, n) != 1 or _jacobi(a, n) != -1:
+    while gcd(a, n) != 1 or jacobi(a, n) != -1:
         a += 1
-    root = int(oracle.root(str((a * a) % n)))
-    factor = _gcd(root - a, n)
-    if factor in (1, n):
-        factor = _gcd(root + a, n)
-    other = n // factor
-    is_residue = pow(x, (factor - 1) // 2, factor) == 1
-    is_residue = is_residue and pow(x, (other - 1) // 2, other) == 1
-    return 0 if is_residue else 1
+
+    # 2. Ask for the square root r of a * a that is itself a square.
+    #    r is not a or -a, so r = a modulo one prime and r = -a modulo the other.
+    r = int(oracle.root(str(a * a % n)))
+
+    # 3. So r - a is a multiple of exactly one of the two primes: gcd finds it.
+    p = gcd(r - a, n)
+    q = n // p
+
+    # 4. With p and q, Euler's criterion decides: x is a square modulo n
+    #    only if it is a square modulo p and modulo q.
+    square = pow(x, (p - 1) // 2, p) == 1 and pow(x, (q - 1) // 2, q) == 1
+    return 0 if square else 1
